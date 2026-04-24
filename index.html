@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kicoul — Robots de piscine connectés, fabriqués en France</title>
+<meta name="description" content="Kicoul conçoit 4 robots qui s'occupent de votre piscine : nettoyage, équilibre de l'eau, chauffage. Une seule app, garantie 3 ans, fabriqué en France.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kicoul — Votre piscine en pilote automatique">
+<meta property="og:description" content="4 robots. Une application. Zéro effort. Fabriqué en France.">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Favicon SVG inline -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1aa8'/%3E%3Cpath d='M8 42 Q20 34 32 42 T56 42 L56 50 Q44 42 32 50 T8 50 Z' fill='%235ba3d9'/%3E%3Crect x='18' y='20' width='28' height='14' rx='3' fill='white'/%3E%3Crect x='26' y='14' width='12' height='8' rx='2' fill='white'/%3E%3C/svg%3E">
+
+<!-- Polices -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- Schema.org Products -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type":"Product","name":"Uclean","description":"Robot nettoyeur autonome pour piscine, fond, parois et ligne d'eau.","brand":{"@type":"Brand","name":"Kicoul"},"offers":{"@type":"Offer","price":"1300","priceCurrency":"EUR","availability":"https://schema.org/InStock"}},
+    {"@type":"Product","name":"Ustab","description":"Régulateur automatique pH et chlore.","brand":{"@type":"Brand","name":"Kicoul"},"offers":{"@type":"Offer","price":"1500","priceCurrency":"EUR","availability":"https://schema.org/InStock"}},
+    {"@type":"Product","name":"Uheat","description":"Pompe à chaleur intelligente pour piscine.","brand":{"@type":"Brand","name":"Kicoul"},"offers":{"@type":"Offer","price":"1900","priceCurrency":"EUR","availability":"https://schema.org/InStock"}},
+    {"@type":"Product","name":"Umulti","description":"Solution 3-en-1 : nettoyage, équilibre, chauffage, pilotés par une seule app.","brand":{"@type":"Brand","name":"Kicoul"},"offers":{"@type":"Offer","price":"3500","priceCurrency":"EUR","availability":"https://schema.org/InStock"}}
+  ]
+}
+</script>
+
+<style>
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  --blue-deep: #1a1aa8;
+  --blue-light: #5ba3d9;
+  --blue-soft: #eaf3fb;
+  --ink: #0b0b2e;
+  --ink-soft: #4a4a66;
+  --paper: #ffffff;
+  --paper-warm: #faf9f6;
+  --line: #e6e8ef;
+
+  --acc-uclean: #00b4d8;
+  --acc-ustab:  #06d6a0;
+  --acc-uheat:  #ef476f;
+  --acc-umulti: #ffd166;
+
+  --radius: 16px;
+  --radius-lg: 28px;
+  --shadow-sm: 0 2px 8px rgba(26,26,168,.06);
+  --shadow-md: 0 12px 40px rgba(26,26,168,.10);
+  --shadow-lg: 0 30px 80px rgba(26,26,168,.18);
+
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+
+  --t-fast: .2s cubic-bezier(.4,0,.2,1);
+  --t-mid: .4s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============================================
+   RESET / BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; border-radius: 4px; }
+
+h1,h2,h3,h4 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 .6em;
+  color: var(--ink);
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.8rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+section { padding: clamp(60px, 10vw, 120px) 0; position: relative; }
+.eyebrow {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+  margin-bottom: 1.2rem;
+}
+
+/* ============================================
+   NAV
+   ============================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px var(--gutter);
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-mid), background var(--t-mid);
+}
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .logo { height: 44px; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: .95rem; font-weight: 500; color: var(--ink);
+  position: relative; padding: 6px 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 100%; height: 2px; background: var(--blue-deep);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform var(--t-mid);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-toggle { display: none; }
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; top: 76px; left: 0; right: 0;
+    flex-direction: column; gap: 8px; padding: 24px;
+    background: var(--paper); border-bottom: 1px solid var(--line);
+    transform: translateY(-110%); transition: transform var(--t-mid);
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links a { padding: 12px 0; width: 100%; border-bottom: 1px solid var(--line); }
+  .nav-toggle {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 8px; width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+  }
+  .nav-toggle span {
+    display: block; width: 22px; height: 2px;
+    background: var(--ink); transition: transform var(--t-mid), opacity var(--t-fast);
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 28px; border-radius: 999px;
+  font-weight: 600; font-size: 1rem;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--blue-deep); color: white;
+  box-shadow: 0 8px 24px rgba(26,26,168,.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26,26,168,.4); }
+.btn-ghost {
+  border: 2px solid var(--blue-deep); color: var(--blue-deep);
+  padding: 14px 26px;
+}
+.btn-ghost:hover { background: var(--blue-deep); color: white; }
+.btn-light {
+  background: white; color: var(--blue-deep);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+.btn-light:hover { transform: translateY(-2px); }
+.btn-outline-light {
+  border: 2px solid rgba(255,255,255,.6); color: white; padding: 14px 26px;
+}
+.btn-outline-light:hover { background: white; color: var(--blue-deep); border-color: white; }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px var(--gutter) 80px;
+  overflow: hidden;
+  color: white;
+}
+.hero canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1;
+}
+.hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(26,26,168,.2) 0%, rgba(26,26,168,.5) 100%);
+  z-index: 2;
+}
+.hero-inner { position: relative; z-index: 3; max-width: 900px; }
+.hero h1 { color: white; margin-bottom: 24px; }
+.hero h1 .accent {
+  background: linear-gradient(90deg, #fff, #b8d8f0);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p.lead {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  color: rgba(255,255,255,.92);
+  margin-bottom: 40px; max-width: 560px;
+}
+.hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-trust {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  font-size: .9rem; color: rgba(255,255,255,.85);
+}
+.hero-trust span { display: flex; align-items: center; gap: 8px; }
+.hero-trust span::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue-light);
+}
+
+/* ============================================
+   PILIERS
+   ============================================ */
+.piliers { background: var(--paper-warm); }
+.piliers-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.piliers-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.pilier {
+  background: white; padding: 40px 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-mid), box-shadow var(--t-mid);
+}
+.pilier:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.pilier-icon {
+  width: 56px; height: 56px;
+  background: var(--blue-soft); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; color: var(--blue-deep);
+}
+.pilier h3 { margin-bottom: 12px; }
+.pilier p { color: var(--ink-soft); margin: 0; }
+
+/* ============================================
+   PRODUITS - Sticky scroll
+   ============================================ */
+.produits-head { text-align: center; max-width: 720px; margin: 0 auto 80px; }
+.produit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  min-height: 80vh;
+  padding: 60px 0;
+  border-top: 1px solid var(--line);
+}
+.produit:first-of-type { border-top: 0; }
+.produit-visual {
+  position: sticky; top: 100px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(135deg, var(--blue-soft), white);
+}
+.produit-visual.uclean  { background: linear-gradient(135deg, #d4f4fa, white); }
+.produit-visual.ustab   { background: linear-gradient(135deg, #d4f7e9, white); }
+.produit-visual.uheat   { background: linear-gradient(135deg, #fde0e7, white); }
+.produit-visual.umulti  { background: linear-gradient(135deg, #fff1d1, white); }
+.produit-visual svg { width: 65%; height: 65%; }
+
+.produit-badge {
+  position: absolute; top: 20px; left: 20px;
+  padding: 8px 14px; border-radius: 999px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase;
+  background: white; color: var(--ink);
+}
+.produit-badge::before {
+  content: ''; display: inline-block;
+  width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 8px; vertical-align: middle;
+}
+.produit[data-id="uclean"] .produit-badge::before  { background: var(--acc-uclean); }
+.produit[data-id="ustab"] .produit-badge::before   { background: var(--acc-ustab); }
+.produit[data-id="uheat"] .produit-badge::before   { background: var(--acc-uheat); }
+.produit[data-id="umulti"] .produit-badge::before  { background: var(--acc-umulti); }
+
+.produit-name { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 8px; }
+.produit-baseline { font-size: 1.2rem; color: var(--ink-soft); margin: 0 0 28px; font-weight: 500; }
+.produit-bullets { list-style: none; padding: 0; margin: 0 0 32px; }
+.produit-bullets li {
+  display: flex; gap: 14px; padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: .98rem;
+}
+.produit-bullets li::before {
+  content: ''; width: 20px; height: 20px; flex-shrink: 0;
+  background: var(--blue-deep); border-radius: 50%; margin-top: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 14px; background-repeat: no-repeat; background-position: center;
+}
+.produit-price {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 28px;
+}
+.produit-price .from { font-size: .9rem; color: var(--ink-soft); }
+.produit-price .amount { font-size: 2rem; font-weight: 700; color: var(--blue-deep); font-family: 'Space Grotesk', sans-serif; }
+.produit-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.produit-savings {
+  display: inline-block;
+  background: var(--acc-umulti); color: var(--ink);
+  padding: 10px 18px; border-radius: 12px;
+  font-weight: 700; font-size: .95rem;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1024px) {
+  .produit { grid-template-columns: 1fr; gap: 40px; min-height: auto; }
+  .produit-visual { position: relative; top: 0; max-width: 480px; margin: 0 auto; width: 100%; }
+}
+
+/* ============================================
+   COMMENT ÇA MARCHE
+   ============================================ */
+.howit { background: var(--paper-warm); }
+.howit-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+.pool-scene {
+  position: relative; max-width: 900px; margin: 0 auto;
+  background: white; border-radius: var(--radius-lg);
+  padding: 40px; box-shadow: var(--shadow-md);
+}
+.pool-scene svg { width: 100%; height: auto; }
+.pool-spot {
+  fill: var(--blue-deep); cursor: pointer;
+  transition: transform var(--t-fast);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.pool-spot:hover, .pool-spot:focus { transform: scale(1.3); }
+.pool-tooltip {
+  display: none;
+  position: absolute;
+  background: var(--ink); color: white;
+  padding: 12px 16px; border-radius: 10px;
+  font-size: .85rem; max-width: 220px;
+  pointer-events: none; z-index: 5;
+  box-shadow: var(--shadow-md);
+}
+.pool-tooltip.visible { display: block; }
+.pool-tooltip strong { display: block; margin-bottom: 4px; color: var(--blue-light); }
+
+/* ============================================
+   COMPARATEUR
+   ============================================ */
+.compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  min-width: 720px;
+  font-size: .95rem;
+}
+.compare th, .compare td {
+  padding: 18px 16px; text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.compare th { font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+.compare th:first-child, .compare td:first-child { text-align: left; font-weight: 500; color: var(--ink-soft); }
+.compare thead th {
+  font-size: 1.2rem; padding: 24px 16px;
+  background: var(--blue-soft);
+}
+.compare thead th:nth-child(2) { color: var(--acc-uclean); }
+.compare thead th:nth-child(3) { color: var(--acc-ustab); }
+.compare thead th:nth-child(4) { color: var(--acc-uheat); }
+.compare thead th:nth-child(5) { color: var(--acc-umulti); background: var(--acc-umulti); color: var(--ink); position: relative; }
+.compare thead th:nth-child(5)::after {
+  content: 'BEST'; position: absolute; top: -10px; right: 8px;
+  background: var(--ink); color: white;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: .65rem; letter-spacing: .1em;
+}
+.compare thead th:first-child { background: white; }
+.compare .check { color: var(--acc-ustab); font-size: 1.4rem; font-weight: 700; }
+.compare .dash { color: var(--line); font-size: 1.4rem; }
+.compare .savings-row td { font-weight: 700; color: var(--blue-deep); background: var(--blue-soft); }
+.compare .savings-row td:first-child { color: var(--ink); }
+
+/* ============================================
+   AVIS
+   ============================================ */
+.avis { background: var(--paper-warm); }
+.avis-head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+.avis-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.testimonial {
+  background: white; border-radius: var(--radius-lg);
+  padding: 32px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 16px;
+  transition: transform var(--t-mid);
+}
+.testimonial:hover { transform: translateY(-4px); }
+.stars { color: var(--acc-umulti); letter-spacing: 2px; }
+.testimonial p { margin: 0; color: var(--ink); font-size: 1rem; }
+.testimonial-author {
+  display: flex; align-items: center; gap: 14px; margin-top: auto;
+  padding-top: 16px; border-top: 1px solid var(--line);
+}
+.testimonial-author img {
+  width: 48px; height: 48px; border-radius: 50%;
+}
+.testimonial-author .name { font-weight: 600; }
+.testimonial-author .meta { font-size: .85rem; color: var(--ink-soft); }
+.testimonial .product-tag {
+  align-self: flex-start;
+  font-size: .75rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--blue-soft); color: var(--blue-deep);
+}
+
+/* ============================================
+   FAQ
+   ============================================ */
+.faq-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-list details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow var(--t-fast);
+}
+.faq-list details[open] { box-shadow: var(--shadow-sm); }
+.faq-list summary {
+  padding: 20px 24px; cursor: pointer;
+  font-weight: 600; font-size: 1.05rem;
+  display: flex; align-items: center; justify-content: space-between;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: ''; width: 12px; height: 12px;
+  border-right: 2px solid var(--blue-deep);
+  border-bottom: 2px solid var(--blue-deep);
+  transform: rotate(45deg); transition: transform var(--t-mid);
+  margin-left: 16px; flex-shrink: 0;
+}
+.faq-list details[open] summary::after { transform: rotate(-135deg); }
+.faq-list .faq-body { padding: 0 24px 24px; color: var(--ink-soft); }
+
+/* ============================================
+   CTA / FORMULAIRE
+   ============================================ */
+.contact {
+  background: var(--blue-deep); color: white;
+  position: relative;
+}
+.contact::before, .contact::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 60px;
+  background-repeat: no-repeat; background-size: 100% 100%;
+}
+.contact::before {
+  top: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C320,60 720,60 1440,0 L1440,60 L0,60 Z' fill='%231a1aa8'/%3E%3C/svg%3E");
+  transform: translateY(-99%);
+}
+.contact::after {
+  bottom: -1px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C320,0 720,0 1440,60 Z' fill='%231a1aa8'/%3E%3C/svg%3E");
+  transform: translateY(99%);
+}
+.contact h2 { color: white; }
+.contact .eyebrow { color: var(--blue-light); }
+.contact-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items: start;
+}
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.devis-form {
+  display: grid; gap: 16px;
+  background: rgba(255,255,255,.06);
+  padding: 32px; border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.devis-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .devis-form .row { grid-template-columns: 1fr; } }
+.devis-form label { font-size: .85rem; font-weight: 500; color: rgba(255,255,255,.85); display: block; margin-bottom: 6px; }
+.devis-form input, .devis-form select, .devis-form textarea {
+  width: 100%; padding: 12px 14px;
+  background: rgba(255,255,255,.95); color: var(--ink);
+  border: 0; border-radius: 10px;
+  font: inherit; font-size: .95rem;
+}
+.devis-form textarea { resize: vertical; min-height: 90px; }
+.devis-form .checkboxes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;
+}
+.devis-form .checkboxes label {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  background: rgba(255,255,255,.08); padding: 10px 12px; border-radius: 10px;
+  font-weight: 500; color: white; margin: 0;
+  transition: background var(--t-fast);
+}
+.devis-form .checkboxes label:hover { background: rgba(255,255,255,.14); }
+.devis-form .checkboxes input { width: auto; padding: 0; }
+.devis-form button {
+  margin-top: 8px; padding: 16px;
+  background: white; color: var(--blue-deep);
+  font-weight: 700; border-radius: 12px;
+  transition: transform var(--t-fast);
+}
+.devis-form button:hover { transform: translateY(-2px); }
+
+.contact-info { color: rgba(255,255,255,.9); font-size: .95rem; line-height: 1.8; }
+.contact-info h3 { color: white; margin-bottom: 16px; }
+.contact-info a { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.contact-info .pay {
+  display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+  align-items: center;
+}
+.contact-info .pay span {
+  background: rgba(255,255,255,.12);
+  padding: 6px 12px; border-radius: 8px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--ink); color: rgba(255,255,255,.7);
+  padding: 60px var(--gutter) 30px;
+  font-size: .9rem;
+}
+.footer-grid {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; gap: 40px;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+}
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer h4 {
+  color: white; font-size: .9rem;
+  text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px;
+}
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin-bottom: 8px; }
+.footer a:hover { color: white; }
+.footer-newsletter input {
+  width: 100%; padding: 12px 14px; border: 0; border-radius: 8px;
+  background: rgba(255,255,255,.1); color: white; font: inherit;
+  margin-bottom: 8px;
+}
+.footer-newsletter input::placeholder { color: rgba(255,255,255,.5); }
+.footer-newsletter button {
+  background: var(--blue-light); color: white;
+  padding: 10px 18px; border-radius: 8px; font-weight: 600;
+  transition: background var(--t-fast);
+}
+.footer-newsletter button:hover { background: white; color: var(--blue-deep); }
+.social { display: flex; gap: 12px; margin-top: 12px; }
+.social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--t-fast);
+}
+.social a:hover { background: var(--blue-light); }
+.footer-bottom {
+  max-width: var(--max); margin: 40px auto 0;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  font-size: .8rem;
+}
+
+/* ============================================
+   PANIER FLOTTANT
+   ============================================ */
+.cart-fab {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 90;
+  background: var(--blue-deep); color: white;
+  padding: 14px 22px; border-radius: 999px;
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(26,26,168,.4);
+  transform: translateY(120%); opacity: 0;
+  transition: transform var(--t-mid), opacity var(--t-mid);
+}
+.cart-fab.visible { transform: translateY(0); opacity: 1; }
+.cart-fab:hover { transform: translateY(-4px); }
+.cart-fab .count {
+  background: var(--acc-umulti); color: var(--ink);
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; font-weight: 700;
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(11,11,46,.75); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: white; border-radius: var(--radius-lg);
+  max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;
+  padding: 40px;
+  position: relative;
+  animation: modalIn .3s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--blue-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: var(--blue-deep);
+}
+
+/* ============================================
+   REVEAL ANIMATIONS
+   ============================================ */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav class="nav" aria-label="Navigation principale">
+  <a href="#hero" aria-label="Accueil Kicoul">
+    <img src="assets/logo.svg" alt="Kicoul" class="logo">
+  </a>
+  <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#produits">Produits</a>
+    <a href="#howit">Technologie</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<header class="hero" id="hero">
+  <canvas id="waterCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <h1>Votre piscine,<br><span class="accent">en pilote automatique.</span></h1>
+    <p class="lead">4 robots. Une application. Zéro effort.</p>
+    <div class="hero-cta">
+      <a href="#produits" class="btn btn-light">Découvrir la gamme →</a>
+      <a href="#contact" class="btn btn-outline-light">Demander un devis</a>
+    </div>
+    <div class="hero-trust">
+      <span>Fabriqué en France</span>
+      <span>Garantie 3 ans</span>
+      <span>+12 000 piscines équipées</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================
+     PILIERS
+     ============================================ -->
+<section class="piliers">
+  <div class="container">
+    <div class="piliers-head reveal">
+      <span class="eyebrow">Pourquoi Kicoul</span>
+      <h2>Une approche, trois convictions.</h2>
+    </div>
+    <div class="piliers-grid">
+
+      <article class="pilier reveal">
+        <div class="pilier-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <h3>Modulaire</h3>
+        <p>Commencez par un produit. Ajoutez les autres quand vous voulez. Ils communiquent entre eux dès le premier branchement.</p>
+      </article>
+
+      <article class="pilier reveal">
+        <div class="pilier-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        </div>
+        <h3>Connecté</h3>
+        <p>Une seule app iOS et Android pour tout piloter. Alertes proactives quand l'eau dérive, jamais quand tout va bien.</p>
+      </article>
+
+      <article class="pilier reveal">
+        <div class="pilier-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L12 22 M2 8 L22 8 M2 16 L22 16"/></svg>
+        </div>
+        <h3>Français</h3>
+        <p>R&D et SAV basés près de Lyon. Pièces détachées garanties 10 ans. Vous appelez, quelqu'un répond.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PRODUITS
+     ============================================ -->
+<section id="produits">
+  <div class="container">
+    <div class="produits-head reveal">
+      <span class="eyebrow">La gamme U</span>
+      <h2>Quatre produits. Une seule logique.</h2>
+      <p style="color:var(--ink-soft); font-size:1.1rem; max-width:600px; margin: 0 auto;">Choisissez ce dont vous avez besoin aujourd'hui. Le reste s'ajoute en un clic.</p>
+    </div>
+
+    <!-- Uclean -->
+    <article class="produit reveal" data-id="uclean">
+      <div class="produit-visual uclean" style="position:relative;">
+        <span class="produit-badge">Uclean</span>
+        <!-- SVG robot nettoyeur -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="170" rx="80" ry="8" fill="rgba(0,180,216,.2)"/>
+          <path d="M40 110 Q40 80 100 80 Q160 80 160 110 L160 140 Q160 160 140 160 L60 160 Q40 160 40 140 Z" fill="#1a1aa8"/>
+          <rect x="60" y="95" width="80" height="20" rx="4" fill="#00b4d8"/>
+          <circle cx="65" cy="155" r="14" fill="#0b0b2e"/>
+          <circle cx="135" cy="155" r="14" fill="#0b0b2e"/>
+          <circle cx="65" cy="155" r="6" fill="#5ba3d9"/>
+          <circle cx="135" cy="155" r="6" fill="#5ba3d9"/>
+          <rect x="85" y="70" width="30" height="14" rx="3" fill="#1a1aa8"/>
+          <circle cx="100" cy="105" r="5" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="produit-content">
+        <h3 class="produit-name">Uclean</h3>
+        <p class="produit-baseline">Une piscine impeccable, sans y toucher.</p>
+        <ul class="produit-bullets">
+          <li>12 h d'autonomie sur batterie lithium</li>
+          <li>Cartographie intelligente, jamais deux fois le même endroit</li>
+          <li>Aspiration 18 m³/h, fond, parois et ligne d'eau</li>
+        </ul>
+        <div class="produit-price">
+          <span class="from">à partir de</span>
+          <span class="amount">1 300 €</span>
+        </div>
+        <div class="produit-actions">
+          <button class="btn btn-primary" data-modal="uclean">En savoir plus</button>
+          <button class="btn btn-ghost" data-add="Uclean" data-price="1300">+ Mon devis</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Ustab -->
+    <article class="produit reveal" data-id="ustab">
+      <div class="produit-visual ustab" style="position:relative;">
+        <span class="produit-badge">Ustab</span>
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="40" width="80" height="120" rx="12" fill="#1a1aa8"/>
+          <rect x="70" y="55" width="60" height="40" rx="4" fill="#06d6a0"/>
+          <text x="100" y="82" text-anchor="middle" font-family="monospace" font-size="22" font-weight="700" fill="#0b0b2e">7.4</text>
+          <circle cx="80" cy="120" r="10" fill="#5ba3d9"/>
+          <circle cx="120" cy="120" r="10" fill="#5ba3d9"/>
+          <rect x="75" y="140" width="50" height="6" rx="3" fill="#06d6a0"/>
+          <path d="M30 170 Q60 160 100 170 T170 170" stroke="#5ba3d9" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="produit-content">
+        <h3 class="produit-name">Ustab</h3>
+        <p class="produit-baseline">L'équilibre parfait, 24 h sur 24.</p>
+        <ul class="produit-bullets">
+          <li>Sondes pH et Redox haute précision (±0,02)</li>
+          <li>Dosage automatique, ajustement toutes les 15 minutes</li>
+          <li>Compatible chlore, brome et électrolyse au sel</li>
+        </ul>
+        <div class="produit-price">
+          <span class="from">à partir de</span>
+          <span class="amount">1 500 €</span>
+        </div>
+        <div class="produit-actions">
+          <button class="btn btn-primary" data-modal="ustab">En savoir plus</button>
+          <button class="btn btn-ghost" data-add="Ustab" data-price="1500">+ Mon devis</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Uheat -->
+    <article class="produit reveal" data-id="uheat">
+      <div class="produit-visual uheat" style="position:relative;">
+        <span class="produit-badge">Uheat</span>
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="60" width="120" height="90" rx="10" fill="#1a1aa8"/>
+          <circle cx="100" cy="105" r="32" fill="#0b0b2e"/>
+          <g transform="translate(100,105)" stroke="#ef476f" stroke-width="4" stroke-linecap="round">
+            <line x1="0" y1="-22" x2="0" y2="-12"/>
+            <line x1="0" y1="22" x2="0" y2="12"/>
+            <line x1="-22" y1="0" x2="-12" y2="0"/>
+            <line x1="22" y1="0" x2="12" y2="0"/>
+            <line x1="-15" y1="-15" x2="-9" y2="-9"/>
+            <line x1="15" y1="15" x2="9" y2="9"/>
+            <line x1="-15" y1="15" x2="-9" y2="9"/>
+            <line x1="15" y1="-15" x2="9" y2="-9"/>
+          </g>
+          <circle cx="100" cy="105" r="6" fill="#ef476f"/>
+          <rect x="55" y="155" width="90" height="6" rx="3" fill="#5ba3d9"/>
+          <path d="M30 175 Q60 165 100 175 T170 175" stroke="#5ba3d9" stroke-width="3" fill="none"/>
+        </svg>
+      </div>
+      <div class="produit-content">
+        <h3 class="produit-name">Uheat</h3>
+        <p class="produit-baseline">L'eau à la bonne température, toute la saison.</p>
+        <ul class="produit-bullets">
+          <li>Pompe à chaleur inverter, modulation 30 à 100 %</li>
+          <li>COP de 6,8 à 26 °C — l'un des meilleurs du marché</li>
+          <li>Silencieux, moins de 40 dB à 3 mètres</li>
+        </ul>
+        <div class="produit-price">
+          <span class="from">à partir de</span>
+          <span class="amount">1 900 €</span>
+        </div>
+        <div class="produit-actions">
+          <button class="btn btn-primary" data-modal="uheat">En savoir plus</button>
+          <button class="btn btn-ghost" data-add="Uheat" data-price="1900">+ Mon devis</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Umulti -->
+    <article class="produit reveal" data-id="umulti">
+      <div class="produit-visual umulti" style="position:relative;">
+        <span class="produit-badge">Umulti</span>
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="70" fill="#1a1aa8"/>
+          <circle cx="100" cy="100" r="55" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="4 6"/>
+          <g transform="translate(100,100)">
+            <circle cx="0" cy="-40" r="14" fill="#00b4d8"/>
+            <circle cx="35" cy="20" r="14" fill="#06d6a0"/>
+            <circle cx="-35" cy="20" r="14" fill="#ef476f"/>
+            <circle cx="0" cy="0" r="18" fill="#ffd166"/>
+            <text x="0" y="5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#0b0b2e">U</text>
+          </g>
+        </svg>
+      </div>
+      <div class="produit-content">
+        <h3 class="produit-name">Umulti</h3>
+        <p class="produit-baseline">Toute votre piscine, un seul appareil.</p>
+        <span class="produit-savings">Économisez 1 200 € vs l'achat séparé</span>
+        <ul class="produit-bullets">
+          <li>Orchestration des 3 modules (Uclean, Ustab, Uheat)</li>
+          <li>Analyse prédictive : anticipe la météo et adapte les cycles</li>
+          <li>Installation chez vous en 1 heure, plug-and-play</li>
+        </ul>
+        <div class="produit-price">
+          <span class="from">à partir de</span>
+          <span class="amount">3 500 €</span>
+        </div>
+        <div class="produit-actions">
+          <button class="btn btn-primary" data-modal="umulti">En savoir plus</button>
+          <button class="btn btn-ghost" data-add="Umulti" data-price="3500">+ Mon devis</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================
+     COMMENT ÇA MARCHE
+     ============================================ -->
+<section class="howit" id="howit">
+  <div class="container">
+    <div class="howit-head reveal">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>Tout se parle, tout fonctionne ensemble.</h2>
+      <p style="color:var(--ink-soft);">Survolez chaque module pour découvrir son rôle.</p>
+    </div>
+
+    <div class="pool-scene reveal" id="poolScene">
+      <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" aria-label="Schéma piscine avec les 4 produits Kicoul">
+        <!-- Sol -->
+        <rect x="0" y="240" width="800" height="80" fill="#e6e8ef"/>
+        <!-- Bassin -->
+        <path d="M80 140 L80 240 L720 240 L720 140 Q720 130 710 130 L90 130 Q80 130 80 140 Z" fill="#1a1aa8"/>
+        <!-- Eau avec dégradé -->
+        <defs>
+          <linearGradient id="waterGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#5ba3d9"/>
+            <stop offset="1" stop-color="#1a1aa8"/>
+          </linearGradient>
+        </defs>
+        <rect x="90" y="148" width="620" height="88" fill="url(#waterGrad)"/>
+        <!-- Vagues animées -->
+        <path d="M90 152 Q200 142 310 152 T530 152 T710 152 L710 160 L90 160 Z" fill="rgba(255,255,255,.25)">
+          <animateTransform attributeName="transform" type="translate" values="0 0; -20 0; 0 0" dur="6s" repeatCount="indefinite"/>
+        </path>
+        <!-- Bord -->
+        <rect x="80" y="130" width="640" height="14" fill="#faf9f6" stroke="#e6e8ef"/>
+
+        <!-- Bulles -->
+        <circle cx="200" cy="210" r="3" fill="rgba(255,255,255,.5)">
+          <animate attributeName="cy" from="220" to="155" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.7" to="0" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="500" cy="200" r="2" fill="rgba(255,255,255,.5)">
+          <animate attributeName="cy" from="220" to="155" dur="5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.7" to="0" dur="5s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Spots produits -->
+        <g class="pool-spot" data-tip="uclean" data-name="Uclean" data-desc="Au fond du bassin : nettoie en cycles autonomes." tabindex="0" role="button" aria-label="Uclean au fond du bassin">
+          <circle cx="280" cy="220" r="14" fill="#00b4d8"/>
+          <circle cx="280" cy="220" r="22" fill="none" stroke="#00b4d8" stroke-width="2" opacity=".4"/>
+          <text x="280" y="225" text-anchor="middle" fill="white" font-weight="700" font-size="11">1</text>
+        </g>
+        <g class="pool-spot" data-tip="ustab" data-name="Ustab" data-desc="Local technique : surveille pH et chlore en continu." tabindex="0" role="button" aria-label="Ustab dans le local technique">
+          <circle cx="740" cy="200" r="14" fill="#06d6a0"/>
+          <circle cx="740" cy="200" r="22" fill="none" stroke="#06d6a0" stroke-width="2" opacity=".4"/>
+          <text x="740" y="205" text-anchor="middle" fill="white" font-weight="700" font-size="11">2</text>
+        </g>
+        <g class="pool-spot" data-tip="uheat" data-name="Uheat" data-desc="À côté du local : maintient la température cible." tabindex="0" role="button" aria-label="Uheat à côté du local">
+          <circle cx="60" cy="200" r="14" fill="#ef476f"/>
+          <circle cx="60" cy="200" r="22" fill="none" stroke="#ef476f" stroke-width="2" opacity=".4"/>
+          <text x="60" y="205" text-anchor="middle" fill="white" font-weight="700" font-size="11">3</text>
+        </g>
+        <g class="pool-spot" data-tip="umulti" data-name="Umulti" data-desc="Centrale : orchestre les trois modules et envoie les alertes." tabindex="0" role="button" aria-label="Umulti centrale">
+          <circle cx="400" cy="100" r="16" fill="#ffd166"/>
+          <circle cx="400" cy="100" r="26" fill="none" stroke="#ffd166" stroke-width="2" opacity=".4"/>
+          <text x="400" y="105" text-anchor="middle" fill="#0b0b2e" font-weight="700" font-size="12">U</text>
+        </g>
+      </svg>
+      <div class="pool-tooltip" id="poolTooltip" role="tooltip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     COMPARATEUR
+     ============================================ -->
+<section id="compare">
+  <div class="container">
+    <div class="produits-head reveal">
+      <span class="eyebrow">Comparateur</span>
+      <h2>Quel produit pour quel besoin ?</h2>
+    </div>
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Uclean</th>
+            <th>Ustab</th>
+            <th>Uheat</th>
+            <th>Umulti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nettoyage automatique</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Régulation pH / chlore</td><td class="dash">—</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Chauffage de l'eau</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Pilotage par app</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Analyse prédictive météo</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Installation autonome</td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr class="savings-row"><td>Économie annuelle estimée</td><td>200 €</td><td>150 €</td><td>400 €</td><td>850 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     AVIS
+     ============================================ -->
+<section class="avis" id="avis">
+  <div class="container">
+    <div class="avis-head reveal">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Ce qu'en disent nos clients.</h2>
+    </div>
+    <div class="avis-grid">
+
+      <article class="testimonial reveal">
+        <span class="product-tag">Umulti</span>
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <p>« Trois étés sans toucher à la piscine. L'app m'envoie une notif quand le chlore baisse, sinon je n'y pense même plus. Mes petits-enfants se baignent, je lis. »</p>
+        <div class="testimonial-author">
+          <img src="https://ui-avatars.com/api/?name=Jean+Marc&background=1a1aa8&color=fff&size=96" alt="" loading="lazy">
+          <div>
+            <div class="name">Jean-Marc, 64 ans</div>
+            <div class="meta">Aix-en-Provence — piscine 9×4 m</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial reveal">
+        <span class="product-tag">Uclean + Ustab</span>
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <p>« Je gère 4 gîtes avec piscines. Avant : 2 h de maintenance par jour en saison. Aujourd'hui : 20 minutes le lundi matin pour vérifier les rapports. Le ROI a été atteint en 8 mois. »</p>
+        <div class="testimonial-author">
+          <img src="https://ui-avatars.com/api/?name=Claire+B&background=06d6a0&color=fff&size=96" alt="" loading="lazy">
+          <div>
+            <div class="name">Claire B.</div>
+            <div class="meta">Gîtes du Lubéron — gérante</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial reveal">
+        <span class="product-tag">Uheat</span>
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <p>« 27 °C de mai à octobre dans le Nord, sans exploser la facture EDF. L'inverter ajuste tout seul, je n'ai pas eu à toucher un bouton depuis l'installation. Bricoleur convaincu. »</p>
+        <div class="testimonial-author">
+          <img src="https://ui-avatars.com/api/?name=Patrick+L&background=ef476f&color=fff&size=96" alt="" loading="lazy">
+          <div>
+            <div class="name">Patrick L., 58 ans</div>
+            <div class="meta">Lille — piscine enterrée 8×4 m</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FAQ
+     ============================================ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-head reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Vous nous demandez souvent…</h2>
+    </div>
+    <div class="faq-list reveal">
+
+      <details>
+        <summary>Vos produits sont-ils compatibles avec ma piscine actuelle ?</summary>
+        <div class="faq-body">Oui dans 95 % des cas. Bassins enterrés, hors-sol rigides ou semi-enterrés, avec local technique standard. Coque, béton, liner — tout fonctionne. Notre équipe vérifie la compatibilité gratuitement à partir de quelques photos.</div>
+      </details>
+
+      <details>
+        <summary>Comment se passe l'installation ?</summary>
+        <div class="faq-body">Uclean et Ustab s'installent en autonomie en moins de 30 minutes, guide vidéo dans l'app. Uheat et Umulti nécessitent un raccordement hydraulique : nous travaillons avec un réseau de pisciniers partenaires partout en France, ou votre artisan habituel peut suivre nos schémas.</div>
+      </details>
+
+      <details>
+        <summary>Quelle est la garantie ?</summary>
+        <div class="faq-body">Garantie constructeur 3 ans, pièces et main d'œuvre. Pièces détachées disponibles 10 ans après la fin de commercialisation. Si une pièce casse hors garantie, vous l'avez chez vous sous 48 h.</div>
+      </details>
+
+      <details>
+        <summary>L'application fonctionne-t-elle hors connexion ?</summary>
+        <div class="faq-body">Oui. Les produits continuent de fonctionner en local même sans Wi-Fi. L'app reprend la synchronisation dès que vous êtes reconnecté. Vos données restent stockées en France, sur des serveurs OVHcloud.</div>
+      </details>
+
+      <details>
+        <summary>Comment se passe le SAV ?</summary>
+        <div class="faq-body">Hotline française du lundi au samedi, 8 h à 19 h. Diagnostic à distance via l'app dans 80 % des cas. Si déplacement nécessaire, technicien chez vous sous 5 jours ouvrés en métropole.</div>
+      </details>
+
+      <details>
+        <summary>Proposez-vous un financement ?</summary>
+        <div class="faq-body">Oui, paiement en 3 ou 4 fois sans frais dès 500 €, ou financement jusqu'à 36 mois via notre partenaire Younited Credit (sous réserve d'acceptation). Devis et simulation en 2 minutes.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT / DEVIS
+     ============================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <span class="eyebrow">Devis personnalisé</span>
+        <h2>Prêt à reprendre votre été ?</h2>
+        <p style="color:rgba(255,255,255,.85); font-size:1.1rem; margin-bottom:32px;">Décrivez votre piscine, on revient vers vous sous 24 h ouvrées avec une proposition adaptée. Aucune obligation.</p>
+
+        <form class="devis-form" id="devisForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="prenom">Prénom *</label>
+              <input id="prenom" name="prenom" type="text" required>
+            </div>
+            <div>
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="tel">Téléphone</label>
+              <input id="tel" name="tel" type="tel">
+            </div>
+            <div>
+              <label for="piscine">Type de piscine</label>
+              <select id="piscine" name="piscine">
+                <option value="">Sélectionner…</option>
+                <option>Enterrée béton</option>
+                <option>Enterrée coque</option>
+                <option>Enterrée liner</option>
+                <option>Hors-sol rigide</option>
+                <option>Semi-enterrée</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Produits qui vous intéressent</label>
+            <div class="checkboxes">
+              <label><input type="checkbox" name="produits" value="Uclean"> Uclean</label>
+              <label><input type="checkbox" name="produits" value="Ustab"> Ustab</label>
+              <label><input type="checkbox" name="produits" value="Uheat"> Uheat</label>
+              <label><input type="checkbox" name="produits" value="Umulti"> Umulti</label>
+            </div>
+          </div>
+          <div>
+            <label for="msg">Message (optionnel)</label>
+            <textarea id="msg" name="message" placeholder="Dimensions, contraintes, projet…"></textarea>
+          </div>
+          <button type="submit">Recevoir mon devis sous 24 h →</button>
+        </form>
+      </div>
+
+      <aside class="contact-info">
+        <h3>Nous joindre</h3>
+        <p>
+          Kicoul SAS<br>
+          12 rue de l'Innovation<br>
+          69100 Villeurbanne, France
+        </p>
+        <p>
+          <strong>Téléphone</strong><br>
+          <a href="tel:+33472000000">04 72 00 00 00</a><br>
+          Lundi–Samedi · 8h–19h
+        </p>
+        <p>
+          <strong>Email</strong><br>
+          <a href="mailto:contact@kicoul.fr">contact@kicoul.fr</a>
+        </p>
+        <div class="pay" aria-label="Moyens de paiement sécurisés">
+          <span>VISA</span>
+          <span>MASTERCARD</span>
+          <span>3× SANS FRAIS</span>
+          <span>SEPA</span>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div>
+      <img src="assets/logo.svg" alt="Kicoul" style="height:40px; margin-bottom:16px; filter: brightness(0) invert(1);">
+      <p style="margin:0;">Robots de piscine connectés, conçus et assemblés en France.</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="white"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5C10.5 7 12 5.7 14.2 5.7c1 0 2.1.2 2.1.2v2.3h-1.2c-1.2 0-1.6.7-1.6 1.5V12H17l-.4 3h-2.1v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.3 18.3v-8.4H5.7v8.4h2.6zM7 8.7a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11.3 9.6v-4.6c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .8-2.4 1.3v-1.1h-2.6c0 .7 0 8.4 0 8.4h2.6v-4.7c0-.2 0-.5.1-.6.2-.5.6-.9 1.4-.9 1 0 1.4.7 1.4 1.8v4.4h2.5z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12c0 1.6.2 3.2.5 4.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1c.3-1.6.5-3.2.5-4.8 0-1.6-.2-3.2-.5-4.8zM9.8 15.5V8.5l6 3.5-6 3.5z"/></svg></a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Produits</h4>
+      <ul>
+        <li><a href="#produits">Uclean</a></li>
+        <li><a href="#produits">Ustab</a></li>
+        <li><a href="#produits">Uheat</a></li>
+        <li><a href="#produits">Umulti</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Revendeurs</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-newsletter">
+      <h4>Newsletter</h4>
+      <p style="margin:0 0 12px;">Conseils d'entretien et nouveautés, une fois par mois. Pas plus.</p>
+      <form onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Merci, vous êtes inscrit·e.');">
+        <input type="email" placeholder="votre@email.fr" aria-label="Email" required>
+        <button type="submit">S'inscrire</button>
+      </form>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Kicoul SAS — Tous droits réservés.</span>
+    <span>
+      <a href="#">Mentions légales [À compléter]</a> ·
+      <a href="#">CGV [À compléter]</a> ·
+      <a href="#">Confidentialité [À compléter]</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ============================================
+     PANIER FLOTTANT
+     ============================================ -->
+<button class="cart-fab" id="cartFab" aria-label="Voir mon devis">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+  Mon devis <span class="count" id="cartCount">0</span>
+</button>
+
+<!-- ============================================
+     MODAL PRODUIT
+     ============================================ -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">×</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script>
+(() => {
+  'use strict';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Nav scroll & toggle ---------- */
+  const nav = document.querySelector('.nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  // Ferme menu mobile au clic sur un lien
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Canvas eau (hero) ---------- */
+  const canvas = document.getElementById('waterCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, t = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = canvas.offsetWidth * dpr;
+    H = canvas.height = canvas.offsetHeight * dpr;
+    ctx.scale(dpr, dpr);
+  }
+  resize();
+  window.addEventListener('resize', () => { ctx.setTransform(1,0,0,1,0,0); resize(); });
+
+  function drawWater() {
+    const w = canvas.offsetWidth, h = canvas.offsetHeight;
+    // Dégradé de fond
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#5ba3d9');
+    grad.addColorStop(1, '#1a1aa8');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Vagues superposées
+    const waves = [
+      { amp: 14, len: 0.012, speed: 0.6, y: h * 0.55, alpha: 0.15 },
+      { amp: 22, len: 0.008, speed: 0.4, y: h * 0.65, alpha: 0.12 },
+      { amp: 30, len: 0.006, speed: 0.25, y: h * 0.78, alpha: 0.10 }
+    ];
+
+    waves.forEach(wv => {
+      ctx.beginPath();
+      ctx.moveTo(0, wv.y);
+      for (let x = 0; x <= w; x += 6) {
+        const y = wv.y + Math.sin(x * wv.len + t * wv.speed) * wv.amp;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(255,255,255,${wv.alpha})`;
+      ctx.fill();
+    });
+
+    t += 0.02;
+    if (!reduced) requestAnimationFrame(drawWater);
+  }
+  drawWater();
+
+  /* ---------- Reveal au scroll ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Panier-devis ---------- */
+  const cart = new Set();
+  const cartFab = document.getElementById('cartFab');
+  const cartCount = document.getElementById('cartCount');
+
+  function updateCart() {
+    cartCount.textContent = cart.size;
+    cartFab.classList.toggle('visible', cart.size > 0);
+  }
+
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.add;
+      cart.add(name);
+      updateCart();
+      // Cocher la case correspondante du formulaire
+      const cb = document.querySelector(`#devisForm input[value="${name}"]`);
+      if (cb) cb.checked = true;
+      // Feedback visuel
+      const orig = btn.textContent;
+      btn.textContent = '✓ Ajouté';
+      btn.style.background = 'var(--blue-deep)';
+      btn.style.color = 'white';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 1500);
+    });
+  });
+
+  cartFab.addEventListener('click', () => {
+    document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- Modales produits ---------- */
+  const productDetails = {
+    uclean: {
+      title: 'Uclean — Le détail',
+      body: `<p>Robot autonome conçu pour les bassins jusqu'à 12 × 6 m. Il cartographie votre piscine en 2 minutes lors du premier cycle, puis optimise son parcours à chaque passage.</p>
+      <p><strong>Caractéristiques techniques</strong></p>
+      <ul style="padding-left:20px; line-height:2;">
+        <li>Batterie lithium 22 V — 12 h d'autonomie</li>
+        <li>Recharge complète en 3 h sur dock</li>
+        <li>Filtration 4 microns — pollens et algues</li>
+        <li>Capteur température et turbidité</li>
+        <li>Poids 9 kg — poignée ergonomique</li>
+      </ul>
+      <p>Livré avec dock de charge, télécommande, sac de transport.</p>`
+    },
+    ustab: {
+      title: 'Ustab — Le détail',
+      body: `<p>Le régulateur s'installe en série sur votre circuit de filtration, en amont du refoulement. Il mesure et corrige automatiquement, 24 h sur 24.</p>
+      <p><strong>Caractéristiques techniques</strong></p>
+      <ul style="padding-left:20px; line-height:2;">
+        <li>2 sondes haute précision (pH ±0,02 / Redox ±5 mV)</li>
+        <li>Pompes péristaltiques 1,5 L/h</li>
+        <li>Bidons 10 L inclus (pH- et chlore liquide)</li>
+        <li>Calibration auto, alerte stock bas dans l'app</li>
+        <li>Compatible piscines 20 à 80 m³</li>
+      </ul>
+      <p>Conformité norme NF P90-308. Installation par un piscinier recommandée.</p>`
+    },
+    uheat: {
+      title: 'Uheat — Le détail',
+      body: `<p>Pompe à chaleur réversible avec compresseur Mitsubishi inverter. Adapte sa puissance en continu pour ne consommer que ce qu'il faut.</p>
+      <p><strong>Caractéristiques techniques</strong></p>
+      <ul style="padding-left:20px; line-height:2;">
+        <li>Puissance restituée 7 à 17 kW (3 modèles)</li>
+        <li>COP jusqu'à 6,8 (norme NF EN 14511)</li>
+        <li>Niveau sonore 39 dB(A) à 3 m</li>
+        <li>Carrosserie ABS résistant aux UV — garantie 5 ans</li>
+        <li>Mode hivernage automatique</li>
+      </ul>
+      <p>Éligible à la TVA réduite 10 % avec installation par professionnel.</p>`
+    },
+    umulti: {
+      title: 'Umulti — Le détail',
+      body: `<p>La centrale d'orchestration : un boîtier discret installé dans votre local technique qui pilote Uclean, Ustab et Uheat de manière coordonnée.</p>
+      <p><strong>Ce qu'elle apporte en plus</strong></p>
+      <ul style="padding-left:20px; line-height:2;">
+        <li>Analyse météo locale + adaptation des cycles</li>
+        <li>Mode "absence" : tout en veille intelligente</li>
+        <li>Rapport mensuel de consommation et qualité d'eau</li>
+        <li>Diagnostic prédictif des pièces d'usure</li>
+        <li>Mises à jour logicielles automatiques</li>
+      </ul>
+      <p><strong>Pack complet :</strong> les 3 modules + la centrale = <strong>3 500 €</strong> au lieu de 4 700 € à l'unité.</p>`
+    }
+  };
+
+  const modal = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(id) {
+    const d = productDetails[id]; if (!d) return;
+    modalTitle.textContent = d.title;
+    modalBody.innerHTML = d.body;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-modal]').forEach(b => {
+    b.addEventListener('click', () => openModal(b.dataset.modal));
+  });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  /* ---------- Tooltip schéma piscine ---------- */
+  const tooltip = document.getElementById('poolTooltip');
+  const scene = document.getElementById('poolScene');
+  document.querySelectorAll('.pool-spot').forEach(spot => {
+    const show = (e) => {
+      const name = spot.dataset.name, desc = spot.dataset.desc;
+      tooltip.innerHTML = `<strong>${name}</strong>${desc}`;
+      tooltip.classList.add('visible');
+      const rect = scene.getBoundingClientRect();
+      const sRect = spot.getBoundingClientRect();
+      tooltip.style.left = (sRect.left - rect.left + sRect.width / 2 - tooltip.offsetWidth / 2) + 'px';
+      tooltip.style.top = (sRect.top - rect.top - tooltip.offsetHeight - 12) + 'px';
+    };
+    const hide = () => tooltip.classList.remove('visible');
+    spot.addEventListener('mouseenter', show);
+    spot.addEventListener('mouseleave', hide);
+    spot.addEventListener('focus', show);
+    spot.addEventListener('blur', hide);
+  });
+
+  /* ---------- Soumission formulaire ---------- */
+  document.getElementById('devisForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.prenom.value.trim() || !f.email.value.trim()) {
+      alert('Merci de renseigner votre prénom et votre email.');
+      return;
+    }
+    // Démonstration : à brancher sur votre back-end / service email
+    alert(`Merci ${f.prenom.value} ! Nous vous recontactons sous 24 h ouvrées à ${f.email.value}.`);
+    f.reset();
+    cart.clear();
+    updateCart();
+  });
+
+})();
+</script>
+
+</body>
+</html>
